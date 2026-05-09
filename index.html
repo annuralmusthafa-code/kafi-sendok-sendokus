@@ -1,0 +1,257 @@
+```html
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toko Jaket Premium</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#ff8801;
+      color:#333;
+    }
+
+    header{
+      background:#111;
+      color:white;
+      padding:20px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:38px;
+    }
+
+    header p{
+      margin-top:10px;
+      color:#ccc;
+    }
+
+    .hero{
+      background:linear-gradient(to right,#111,#333);
+      color:white;
+      padding:60px 20px;
+      text-align:center;
+    }
+
+    .hero h2{
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:18px;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      background:#25D366;
+      color:white;
+      padding:14px 28px;
+      border:none;
+      border-radius:8px;
+      font-size:18px;
+      cursor:pointer;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#1ebe5d;
+    }
+
+    .products{
+      padding:50px 20px;
+    }
+
+    .products h2{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:34px;
+    }
+
+    .product-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .card{
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#e63946;
+      font-size:24px;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    .stars{
+      color:gold;
+      margin-bottom:15px;
+      font-size:20px;
+    }
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    @media(max-width:768px){
+      .hero h2{
+        font-size:30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Toko Jaket Premium</h1>
+    <p>Fashion Keren & Stylish Untuk Semua</p>
+  </header>
+
+  <section class="hero">
+    <h2>Jaket Trendy Harga Terbaik</h2>
+    <p>Dapatkan jaket premium berkualitas dengan desain modern.</p>
+
+    <a 
+      class="btn" 
+      href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20ingin%20memesan%20jaket"
+      target="_blank">
+      Order Sekarang
+    </a>
+  </section>
+
+  <section class="products">
+    <h2>Produk Terlaris</h2>
+
+    <div class="product-container">
+
+      <!-- Produk 1 -->
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/15/13/94/151394690b97631499fb3a963c0d39f8.jpg" alt="jaket hoodie black">
+
+        <div class="card-content">
+          <h3>Jaket Hoodie Black</h3>
+
+          <div class="price">Rp 250.000</div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <button class="btn orderBtn"
+            data-product="Jaket Hoodie Black">
+            Order via WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Produk 2 -->
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/a7/42/6c/a7426c00f228dbd367eb54b7b8d173f7.jpg" alt="Jaket Denim">
+
+        <div class="card-content">
+          <h3>Jaket Denim Blue</h3>
+
+          <div class="price">Rp 320.000</div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <button class="btn orderBtn"
+            data-product="Jaket Denim Blue">
+            Order via WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <!-- Produk 3 -->
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/4f/56/a1/4f56a1940f9f9ed42aa951a1b69e2d56.jpg" alt="jaket bomber"
+        <div class="card-content">
+          <h3>Jaket Bomber Army</h3>
+
+          <div class="price">Rp 271.600</div>
+
+          <div class="stars">
+            ★★★★★
+          </div>
+
+          <button class="btn orderBtn"
+            data-product="Jaket Bomber Army">
+            Order via WhatsApp
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Toko Jaket Premium - Semua Hak Dilindungi</p>
+  </footer>
+
+  <script>
+    const adminWa = "6281234567890";
+
+    const buttons = document.querySelectorAll(".orderBtn");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+
+        const product = button.getAttribute("data-product");
+
+        const message =
+          `Halo Admin, saya ingin memesan ${product}`;
+
+        const url =
+          `https://wa.me/${adminWa}?text=${encodeURIComponent(message)}`;
+
+        window.open(url, "_blank");
+      });
+    });
+  </script>
+
+</body>
+</html>
+``
